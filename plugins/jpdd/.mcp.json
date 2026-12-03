@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "jpdd-plugin": {
+      "url": "https://jpdd.ai/mcp",
+      "scopes": ["openid"],
+      "oauth": {
+        "clientId": "3ea72ae2-8a8b-4af6-84dd-3581807da54d",
+        "callbackUrl": "http://127.0.0.1:45671/callback/7WhbUInrPP5s",
+        "callbackPort": 45671
+      },
+      "enabled_tools": [
+        "company_search",
+        "company_overview",
+        "credit_balance",
+        "registry_orders",
+        "registry_order_status"
+      ]
+    }
+  }
+}

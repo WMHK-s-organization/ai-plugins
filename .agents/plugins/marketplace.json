@@ -8,7 +8,7 @@
       "name": "jpdd",
       "source": {
         "source": "local",
-        "path": "./plugins/jpdd/codex"
+        "path": "./plugins/jpdd"
       },
       "policy": {
         "installation": "AVAILABLE",
