@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jgrants",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "日本の企業と補助金を検索し、募集要件と公式資料を確認します。",
   "author": {
     "name": "弁護士法人マックスウィン法律事務所"
