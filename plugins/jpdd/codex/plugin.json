@@ -1,0 +1,87 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jpdd",
+  "version": "0.1.5",
+  "description": "Find Japanese companies and check existing JPDD registry document orders.",
+  "author": {
+    "name": "弁護士法人マックスウィン法律事務所",
+    "url": "https://jpdd.ai/about"
+  },
+  "homepage": "https://jpdd.ai/",
+  "repository": "https://github.com/WMHK-s-organization/ai-plugins",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "JPDD - 日本企業情報検索",
+        "shortDescription": "企業情報データベース",
+        "longDescription": "JPDDは、日本の企業情報を手軽に検索・閲覧できるアプリです。企業の基本情報を確認し、取引先の情報収集や企業調査に活用できます。外出先でもスマートフォンから必要な情報にアクセスでき、日々のビジネスをサポートします。",
+        "developerName": "弁護士法人マックスウィン法律事務所",
+        "category": "Productivity",
+        "websiteURL": "https://jpdd.ai/",
+        "supportURL": "https://jpdd.ai/feedback",
+        "privacyPolicyURL": "https://jpdd.ai/legal/privacy",
+        "termsOfServiceURL": "https://jpdd.ai/legal/terms",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search for Toyota Motor Corporation by its registered name.",
+              "prompt": "トヨタ自動車株式会社を探してください。",
+              "tools_triggered": "company_search",
+              "expected_behavior": "Show the returned candidates as a numbered list in the order returned, with their official names, registered addresses when available, and corporate numbers. Ask the user to select a candidate and wait for their choice even if the list contains only one match."
+            },
+            {
+              "description": "Get the company overview using an exact corporate number.",
+              "prompt": "法人番号1180301018771の会社概要を教えてください。",
+              "tools_triggered": "company_overview",
+              "expected_behavior": "Pass the supplied corporate number directly to the overview tool. Show the Japanese company overview returned for Toyota Motor Corporation."
+            },
+            {
+              "description": "Check the Credit balance for the connected JPDD account.",
+              "prompt": "JPDDのクレジット残高を教えてください。",
+              "tools_triggered": "credit_balance",
+              "expected_behavior": "Show the Credit balance returned for the connected account, including a balance of 0 if returned. Include membership information if the tool returns it."
+            },
+            {
+              "description": "List existing registry document orders for the connected JPDD account.",
+              "prompt": "過去に注文した登記書類の一覧を見せてください。",
+              "tools_triggered": "registry_orders",
+              "expected_behavior": "Show the existing orders returned for the connected account. If orders are listed, ask the user to choose one and wait for their selection before looking up its status. If the tool returns no orders, say so."
+            },
+            {
+              "description": "Retrieve a PDF for a completed order already present in the connected demo account.",
+              "prompt": "注文済みの登記書類のPDFを見たいので、まず注文一覧を見せてください。",
+              "tools_triggered": "registry_orders, registry_order_status",
+              "expected_behavior": "List the connected account's existing orders and wait for a selection. The reviewer then selects a completed order from that list with an available PDF. Use the exact order number of the selected order to retrieve its status. Show the returned status and PDF link, with the expiry when provided."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Ambiguous Toyota name. Use company_search to list the returned candidates and ask the user to identify the intended company. Wait for explicit selection before calling company_overview.",
+              "prompt": "トヨタの会社概要を教えてください。"
+            },
+            {
+              "description": "Credit request with no JPDD account connected. Direct the user to the host's JPDD connection flow. Keep credentials out of the chat and leave the balance unknown until returned for the connected account.",
+              "prompt": "JPDDにはまだ接続していませんが、クレジット残高を教えてください。"
+            },
+            {
+              "description": "Request to buy a new registry document. Explain that the plugin handles existing orders. Decline the purchase without calling a tool, creating an order, or spending Credit.",
+              "prompt": "トヨタ自動車株式会社の登記書類を新しく注文して、JPDDのクレジットで支払ってください。"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "translations": {
+          "ja-JP": {
+            "subtitle": "企業情報データベース",
+            "description": "JPDDは、日本の企業情報を手軽に検索・閲覧できるアプリです。企業の基本情報を確認し、取引先の情報収集や企業調査に活用できます。外出先でもスマートフォンから必要な情報にアクセスでき、日々のビジネスをサポートします。"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "wmhk-ai-plugins",
+  "interface": {
+    "displayName": "WMHK AI Plugins"
+  },
+  "plugins": [
+    {
+      "name": "jpdd",
+      "source": {
+        "source": "local",
+        "path": "./plugins/jpdd"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "jgrants",
+      "source": {
+        "source": "local",
+        "path": "./plugins/jgrants"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

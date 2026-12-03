@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "jgrants": {
+      "type": "streamable-http",
+      "url": "https://jgrants.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "defaultScopes": [],
+            "client": {
+              "mode": "provided",
+              "clientId": "0071c8a6-3f08-477a-92d1-a2616a253ad8",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "baseScopes": [
+              "openid"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
