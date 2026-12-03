@@ -13,7 +13,13 @@
               "clientId": "3ea72ae2-8a8b-4af6-84dd-3581807da54d",
               "tokenEndpointAuthMethod": "none"
             },
-            "baseScopes": ["openid"]
+            "baseScopes": [
+              "openid"
+            ],
+            "defaultScopes": [],
+            "authorizationUrl": "https://lfmzkitqunqkynzdmnhi.supabase.co/auth/v1/oauth/authorize",
+            "tokenUrl": "https://lfmzkitqunqkynzdmnhi.supabase.co/auth/v1/oauth/token",
+            "oidcEnabled": false
           }
         }
       }

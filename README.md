@@ -6,3 +6,4 @@ Repository for JPDD and JGrants plugins. Each package is maintained under
 | Package | Status |
 | --- | --- |
 | [JPDD for Codex](plugins/jpdd/codex/) | Draft |
+| [JGrants for Codex](plugins/jgrants/codex/) | Draft |

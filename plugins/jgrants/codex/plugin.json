@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jgrants",
+  "version": "1.0.2",
+  "description": "日本の企業と補助金を検索し、募集要件と公式資料を確認します。",
+  "author": {
+    "name": "弁護士法人マックスウィン法律事務所"
+  },
+  "homepage": "https://jgrants.ai/",
+  "repository": "https://github.com/WMHK-s-organization/ai-plugins",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "JGrants",
+        "shortDescription": "Find Japanese grants",
+        "longDescription": "Search for grants in Japan by location, industry, or purpose. Look up Japanese companies to inform your search and review application periods, eligibility requirements, and official materials. Grant search requires access to JGrants Professional.",
+        "developerName": "弁護士法人マックスウィン法律事務所",
+        "category": "Productivity",
+        "websiteURL": "https://jgrants.ai/",
+        "supportURL": "https://jgrants.ai/#/legal/tokutei?section=section-5",
+        "privacyPolicyURL": "https://jgrants.ai/#/legal/privacy",
+        "termsOfServiceURL": "https://jgrants.ai/#/legal/terms",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "publication": {
+        "translations": {
+          "ja-JP": {
+            "subtitle": "日本の補助金を検索",
+            "description": "日本の企業と補助金を検索し、募集要件と公式資料を確認します。"
+          }
+        }
+      }
+    }
+  }
+}

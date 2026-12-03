@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jpdd",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "description": "Find Japanese companies and check existing JPDD registry document orders.",
   "author": {
     "name": "弁護士法人マックスウィン法律事務所",
@@ -12,23 +12,23 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "JPDD",
-        "shortDescription": "Research Japanese companies",
-        "longDescription": "Search for Japanese companies and view company overviews. With your JPDD account, check your Credit balance and existing registry document orders, and retrieve available PDFs.",
+        "displayName": "JPDD - 日本企業情報検索",
+        "shortDescription": "日本企業の情報を調べる",
+        "longDescription": "JPDDは、日本の企業情報を手軽に検索・閲覧できるアプリです。企業の基本情報を確認し、取引先の情報収集や企業調査に活用できます。外出先でもスマートフォンから必要な情報にアクセスでき、日々のビジネスをサポートします。",
         "developerName": "弁護士法人マックスウィン法律事務所",
         "category": "Productivity",
         "websiteURL": "https://jpdd.ai/en",
         "supportURL": "https://jpdd.ai/en/about",
         "privacyPolicyURL": "https://jpdd.ai/en/legal/privacy",
         "termsOfServiceURL": "https://jpdd.ai/en/legal/terms",
-        "composerIcon": "./assets/composer-icon.png",
+        "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png"
       },
       "publication": {
         "translations": {
           "ja-JP": {
             "subtitle": "日本企業の情報を調べる",
-            "description": "日本企業を検索して企業概要を確認できます。JPDD アカウントに接続すると、Credit 残高やご自身の登記書類の注文状況を確認し、取得可能な PDF を開けます。"
+            "description": "JPDDは、日本の企業情報を手軽に検索・閲覧できるアプリです。企業の基本情報を確認し、取引先の情報収集や企業調査に活用できます。外出先でもスマートフォンから必要な情報にアクセスでき、日々のビジネスをサポートします。"
           }
         }
       }
