@@ -32,6 +32,12 @@ this command.
 shasum -a 256 releases/jpdd/jpdd-codex-0.1.5.zip
 ```
 
+For a hosted connection, use the exact redirect URI for the current Portal
+draft. Check that it is registered for the ZIP's OAuth client in Supabase and
+in the JPDD WebUI consent allowlist. The loopback URI is for local Codex
+testing. JPDD Backend validates MCP access tokens after OAuth completes. After
+connecting, use **Scan Tools** to verify the five public tools.
+
 For the next release, update both JPDD manifest versions and set `draft_version`
 to match. Run these commands from the repository root to package the four Portal
 files.

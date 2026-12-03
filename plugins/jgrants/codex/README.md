@@ -1,8 +1,8 @@
 # JGrants for Codex
 
 JGrants helps you look up Japanese companies and search grants by criteria such
-as region, industry, and purpose. Grant search requires access to JGrants
-Professional.
+as region, industry, and purpose. All JGrants plugin tools, including company
+lookup, require an active JGrants Professional membership.
 
 ## Install from the repository marketplace
 
