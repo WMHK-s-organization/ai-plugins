@@ -20,7 +20,7 @@
       "name": "jgrants",
       "source": {
         "source": "local",
-        "path": "./plugins/jgrants/codex"
+        "path": "./plugins/jgrants"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -1,0 +1,25 @@
+{
+  "name": "jgrants",
+  "version": "1.0.2",
+  "description": "日本の企業と補助金を検索し、募集要件と公式資料を確認します。",
+  "author": {
+    "name": "弁護士法人マックスウィン法律事務所"
+  },
+  "homepage": "https://jgrants.ai/",
+  "repository": "https://github.com/WMHK-s-organization/ai-plugins",
+  "skills": "./codex/skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "JGrants.ai - 日本の補助金検索",
+    "shortDescription": "地域や目的で探せる補助金データベース",
+    "longDescription": "JGrants.aiは、日本各地の補助金制度を検索・閲覧できるアプリです。地域や利用目的に合わせて制度を探し、対象者や申請条件を確認できます。気になる制度は、掲載元の公式サイトで募集要項を確認し、申請の準備に役立てられます。",
+    "developerName": "弁護士法人マックスウィン法律事務所",
+    "category": "Productivity",
+    "websiteURL": "https://jgrants.ai/",
+    "supportURL": "https://jgrants.ai/#/legal/tokutei?section=section-5",
+    "privacyPolicyURL": "https://jgrants.ai/#/legal/privacy",
+    "termsOfServiceURL": "https://jgrants.ai/#/legal/terms",
+    "composerIcon": "./codex/assets/logo.png",
+    "logo": "./codex/assets/logo.png"
+  }
+}

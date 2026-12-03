@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "jgrants": {
+      "url": "https://jgrants.ai/mcp",
+      "scopes": ["openid"],
+      "oauth": {
+        "clientId": "0071c8a6-3f08-477a-92d1-a2616a253ad8",
+        "callbackUrl": "http://127.0.0.1:45671/callback/cwB7uBbOE8s5",
+        "callbackPort": 45671
+      }
+    }
+  }
+}

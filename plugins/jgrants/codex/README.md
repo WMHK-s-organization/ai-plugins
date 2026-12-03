@@ -4,7 +4,24 @@ JGrants helps you look up Japanese companies and search grants by criteria such
 as region, industry, and purpose. Grant search requires access to JGrants
 Professional.
 
-## Package the draft
+## Install from the repository marketplace
+
+From the repository root:
+
+```sh
+codex plugin marketplace add "$(pwd)"
+codex plugin add jgrants@wmhk-ai-plugins
+codex mcp list
+```
+
+If the marketplace is already configured from this checkout, run
+`codex plugin add jgrants@wmhk-ai-plugins` to refresh the installed plugin.
+Start a new Codex session after refreshing the plugin.
+
+The marketplace loads the Codex manifest in `plugins/jgrants/` and uses the
+skill and logo below. Connect your JGrants account when prompted.
+
+## Package the OpenAI Portal draft
 
 Run this from the repository root.
 
