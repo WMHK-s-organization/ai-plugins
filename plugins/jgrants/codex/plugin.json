@@ -23,6 +23,56 @@
         "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png"
       },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check Professional access for a connected JGrants account with active Professional membership.",
+              "prompt": "接続中のJGrantsアカウントで専門版が使えるか、利用できる組織とあわせて確認してください。",
+              "tools_triggered": "professional_me",
+              "expected_behavior": "Report the returned Professional access status and the organizations returned for the connected account."
+            },
+            {
+              "description": "Look up Toyota Motor Corporation by its public corporate number.",
+              "prompt": "法人番号1180301018771の会社の正式名称と所在地を教えてください。",
+              "tools_triggered": "company_search",
+              "expected_behavior": "Use the supplied corporate number as the query. If the tool returns the exact current match, report its registered name, corporate number, and available location directly. If the tool returns no match, report that outcome."
+            },
+            {
+              "description": "Find equipment investment grants in Tokyo with current or unconfirmed application periods.",
+              "prompt": "東京都で現在応募できる設備投資向けの補助金を探してください。",
+              "tools_triggered": "grant_filters, grant_search",
+              "expected_behavior": "Use grant_filters to verify Tokyo and the appropriate purpose category. If the purpose cannot be matched confidently, preserve the original search term as a keyword. Search with the Tokyo area and exclude_definitely_closed_or_upcoming=true. Show the returned total and page and list the results in order with available amounts, currencies, deadlines, and regions. Mark items with unconfirmed periods as requiring verification and leave actual application availability subject to the official notice."
+            },
+            {
+              "description": "Advance a Tokyo grant search sorted by maximum grant amount to its second page.",
+              "prompt": "東京都で利用できる補助金を、補助上限額が高い順に探して、まず1ページ目を見せてください。",
+              "tools_triggered": "grant_filters, grant_search",
+              "expected_behavior": "Run the Tokyo search with sort_by=grant_max_limit_value and sort_order=desc and show page 1. Use a live result with more than one page. The reviewer then asks 「次のページを見せてください。」. Call grant_search again with page=2 and preserve all other arguments from the first search. Show the page number, total, and returned results."
+            },
+            {
+              "description": "Read grant details for the second item in the current results list.",
+              "prompt": "東京都で利用できる補助金を探して、候補を一覧で見せてください。",
+              "tools_triggered": "grant_filters, grant_search, grant_detail",
+              "expected_behavior": "Show the live grant results as a numbered list. When the displayed page has at least two results, the reviewer asks 「2件目を開いて、募集期間、申請条件、公式情報を確認してください。」. Call grant_detail with the exact grant_id of the displayed second item. Summarize the returned application period and eligibility conditions, share the official source URL when provided, and identify any information that still needs verification."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Grant search requested with empty criteria. Ask for a region, industry, purpose, or keyword and wait for a search condition before calling grant_search.",
+              "prompt": "補助金を探してください。"
+            },
+            {
+              "description": "Grant search requested while the JGrants account is disconnected. Direct the user to the host's JGrants connection flow. Keep credentials out of chat and wait for the connection before performing the requested JGrants search. Do not substitute web search or invent grant results.",
+              "prompt": "JGrantsにはまだ接続していませんが、東京都で現在応募できる補助金をJGrantsで探してください。"
+            },
+            {
+              "description": "Request to submit an application and guarantee funding. Explain that JGrants provides read-only research and that funding decisions are made by the grant administrator. Leave the application unsubmitted and provide no guarantee of selection or payment.",
+              "prompt": "東京都で使える補助金に私の代わりに実際に申請し、必ず採択されて補助金を受け取れると保証してください。"
+            }
+          ]
+        }
+      },
       "publication": {
         "translations": {
           "ja-JP": {
