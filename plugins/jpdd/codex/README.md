@@ -25,4 +25,4 @@ unzip -l "$draft_dir/jpdd-codex-0.1.4.zip"
 shasum -a 256 "$draft_dir/jpdd-codex-0.1.4.zip"
 ```
 
-[JPDD](https://jpdd.ai/en) · [Support](https://jpdd.ai/en/about) · [Privacy policy](https://jpdd.ai/en/legal/privacy) · [Terms of service](https://jpdd.ai/en/legal/terms)
+[JPDD](https://jpdd.ai/) · [Support](https://jpdd.ai/feedback) · [Privacy policy](https://jpdd.ai/legal/privacy) · [Terms of service](https://jpdd.ai/legal/terms)
