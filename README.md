@@ -1,9 +1,8 @@
-# ai-plugins
+# WMHK AI Agent Plugins
 
-Repository for JPDD and JGrants plugins. Each package is maintained under
-`plugins/<product>/<platform>/`.
+Plugins for AI agents to look up Japanese companies and find grants in Japan.
 
 | Package | Status |
 | --- | --- |
-| [JPDD for Codex](plugins/jpdd/codex/) | Draft |
-| [JGrants for Codex](plugins/jgrants/codex/) | Draft |
+| [JPDD](plugins/jpdd/codex/) | Draft |
+| [JGrants](plugins/jgrants/codex/) | Draft |
