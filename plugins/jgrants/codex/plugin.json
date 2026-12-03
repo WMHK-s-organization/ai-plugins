@@ -11,9 +11,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "JGrants",
-        "shortDescription": "Find Japanese grants",
-        "longDescription": "Search for grants in Japan by location, industry, or purpose. Look up Japanese companies to inform your search and review application periods, eligibility requirements, and official materials. Grant search requires access to JGrants Professional.",
+        "displayName": "JGrants.ai - 日本の補助金検索",
+        "shortDescription": "地域や目的で探せる補助金データベース",
+        "longDescription": "JGrants.aiは、日本各地の補助金制度を検索・閲覧できるアプリです。地域や利用目的に合わせて制度を探し、対象者や申請条件を確認できます。気になる制度は、掲載元の公式サイトで募集要項を確認し、申請の準備に役立てられます。",
         "developerName": "弁護士法人マックスウィン法律事務所",
         "category": "Productivity",
         "websiteURL": "https://jgrants.ai/",
@@ -26,8 +26,8 @@
       "publication": {
         "translations": {
           "ja-JP": {
-            "subtitle": "日本の補助金を検索",
-            "description": "日本の企業と補助金を検索し、募集要件と公式資料を確認します。"
+            "subtitle": "地域や目的で探せる補助金データベース",
+            "description": "JGrants.aiは、日本各地の補助金制度を検索・閲覧できるアプリです。地域や利用目的に合わせて制度を探し、対象者や申請条件を確認できます。気になる制度は、掲載元の公式サイトで募集要項を確認し、申請の準備に役立てられます。"
           }
         }
       }
