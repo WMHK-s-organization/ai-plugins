@@ -16,7 +16,8 @@
             },
             "baseScopes": [
               "openid"
-            ]
+            ],
+            "authorizationUrl": "https://jgrants.ai/api/mcp/authorize"
           }
         }
       }

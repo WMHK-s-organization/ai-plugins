@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jpdd",
-  "version": "0.1.7",
+  "version": "0.1.5",
   "description": "Find Japanese companies and check existing JPDD registry document orders.",
   "author": {
     "name": "弁護士法人マックスウィン法律事務所",
@@ -12,9 +12,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "JPDD - 日本企業情報検索",
-        "shortDescription": "企業情報データベース",
-        "longDescription": "JPDDは、日本の企業情報を手軽に検索・閲覧できるアプリです。企業の基本情報を確認し、取引先の情報収集や企業調査に活用できます。外出先でもスマートフォンから必要な情報にアクセスでき、日々のビジネスをサポートします。",
+        "displayName": "JPDD",
+        "shortDescription": "Registry, Invoice & Gazette",
+        "longDescription": "JPDDは、日本企業の情報を検索・調査するためのプラットフォームです。さまざまな情報源の情報を企業ごとに整理し、関連づけています。繰り返し検索する手間を省き、取引先や提携先、気になる企業について手軽に調べられます。",
         "developerName": "弁護士法人マックスウィン法律事務所",
         "category": "Productivity",
         "websiteURL": "https://jpdd.ai/",
@@ -77,8 +77,8 @@
       "publication": {
         "translations": {
           "ja-JP": {
-            "subtitle": "企業情報データベース",
-            "description": "JPDDは、日本の企業情報を手軽に検索・閲覧できるアプリです。企業の基本情報を確認し、取引先の情報収集や企業調査に活用できます。外出先でもスマートフォンから必要な情報にアクセスでき、日々のビジネスをサポートします。"
+            "subtitle": "日本企業の登記・インボイス・官報情報を検索",
+            "description": "JPDDは、日本企業の情報を検索・調査するためのプラットフォームです。さまざまな情報源の情報を企業ごとに整理し、関連づけています。繰り返し検索する手間を省き、取引先や提携先、気になる企業について手軽に調べられます。"
           }
         }
       }
