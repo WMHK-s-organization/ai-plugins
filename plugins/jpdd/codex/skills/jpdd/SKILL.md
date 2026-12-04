@@ -1,6 +1,6 @@
 ---
 name: jpdd
-description: Find Japanese companies, check a JPDD Credit balance, or look up existing registry document orders and open available PDFs through JPDD.
+description: "JPDDは、日本企業の情報を検索・調査するためのプラットフォームです。さまざまな情報源の情報を企業ごとに整理し、関連づけています。繰り返し検索する手間を省き、取引先や提携先、気になる企業について手軽に調べられます。"
 ---
 
 # JPDD
