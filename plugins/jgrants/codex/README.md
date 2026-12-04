@@ -29,19 +29,19 @@ codex mcp login jgrants
 
 ## Package the OpenAI Portal draft
 
-Upload the [jgrants-codex-1.0.6.zip](../../../releases/jgrants/jgrants-codex-1.0.6.zip)
+Upload the [jgrants-codex-1.0.3.zip](../../../releases/jgrants/jgrants-codex-1.0.3.zip)
 to the OpenAI Portal after the JGrants authorization endpoint is enabled. From the
 repository root, use this command to print its SHA-256 checksum.
 
 ```sh
-shasum -a 256 releases/jgrants/jgrants-codex-1.0.6.zip
+shasum -a 256 releases/jgrants/jgrants-codex-1.0.3.zip
 ```
 
 For the next release, update both JGrants manifest versions and set `draft_version`
 to match. Run these commands from the repository root to package the four Portal files.
 
 ```sh
-draft_version=1.0.6
+draft_version=1.0.3
 draft_dir=$(mktemp -d)
 draft_zip="$draft_dir/jgrants-codex-$draft_version.zip"
 (

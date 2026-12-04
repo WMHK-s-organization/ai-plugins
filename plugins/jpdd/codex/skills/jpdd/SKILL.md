@@ -38,10 +38,17 @@ conversation.
   user has supplied the exact order number, use it directly. Otherwise, show the
   matching orders and ask the user to choose one, then pass its exact number to
   `registry_order_status`.
-- Relay the returned order status. When a PDF link is available, give the
-  returned link to the user and mention its expiry if provided. For an expired
-  link, request the status again to check for a current link. When the status
-  reports an unavailable order or PDF, state that result.
+- Relay the returned order status and the PDF link's expiry when provided.
+  When `download_delivery` is `card`, direct the user to the JPDD card. If
+  opening the PDF fails, tell them to use the card's **Copy original link**
+  button. The card has the original URL, so omit it from the chat reply.
+- When `registry_order_status` returns `download_url` in the text result,
+  show the exact string on one line in a plain code block. Preserve every
+  character, including percent escapes and the full query string. Do not
+  decode, re-encode, shorten, wrap in a Markdown link, or add punctuation.
+  If the result contains no URL, do not reconstruct one from earlier messages.
+- For an expired link, request the status again to check for a current link.
+  When the status reports an unavailable order or PDF, state that result.
 - This plugin workflow is limited to existing orders. Decline requests to buy
   or generate a new registry document without calling a purchase tool or
   spending Credit.
