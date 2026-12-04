@@ -12,8 +12,8 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "JPDD - 日本企業情報検索",
-        "shortDescription": "企業情報データベース",
+        "displayName": "JPDD",
+        "shortDescription": "Registry, Invoice & Gazette",
         "longDescription": "JPDDは、日本企業の情報を検索・調査するためのプラットフォームです。さまざまな情報源の情報を企業ごとに整理し、関連づけています。繰り返し検索する手間を省き、取引先や提携先、気になる企業について手軽に調べられます。",
         "developerName": "弁護士法人マックスウィン法律事務所",
         "category": "Productivity",
@@ -77,7 +77,7 @@
       "publication": {
         "translations": {
           "ja-JP": {
-            "subtitle": "企業情報データベース",
+            "subtitle": "日本企業の登記・インボイス・官報情報を検索",
             "description": "JPDDは、日本企業の情報を検索・調査するためのプラットフォームです。さまざまな情報源の情報を企業ごとに整理し、関連づけています。繰り返し検索する手間を省き、取引先や提携先、気になる企業について手軽に調べられます。"
           }
         }
