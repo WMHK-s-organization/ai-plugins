@@ -6,8 +6,15 @@ description: Find Japanese companies, check a JPDD Credit balance, or look up ex
 # JPDD
 
 Use the JPDD MCP tools for company lookups and access to the connected JPDD account.
-If JPDD requests authentication, direct the user to the host's JPDD connection
-flow. Keep account credentials and tokens out of the conversation.
+If the account is disconnected, JPDD requests authentication, or this conversation
+cannot call the required JPDD tool, stop and direct the user to the host's JPDD
+connection flow. Wait until that tool is available. For this request, do not
+search the web, browse public JPDD pages, use another service, or infer results.
+
+If the local Codex app has no Connect button, tell the user to run
+`codex mcp login jpdd` in Terminal, approve the request in the browser,
+and retry in a new conversation. Keep account credentials and tokens out of the
+conversation.
 
 ## Find a company
 

@@ -19,17 +19,17 @@ If the marketplace is already configured from this checkout, run
 new Codex session after refreshing it.
 
 The marketplace loads the manifest in `plugins/jpdd/`, the skill and logo in
-this directory, and the bundled `jpdd-plugin` MCP server. Connect your JPDD
+this directory, and the bundled `jpdd` MCP server. Connect your JPDD
 account when prompted.
 
 ## Package the OpenAI Portal draft
 
-Upload the committed [jpdd-codex-0.1.6.zip](../../../releases/jpdd/jpdd-codex-0.1.6.zip)
+Upload the committed [jpdd-codex-0.1.7.zip](../../../releases/jpdd/jpdd-codex-0.1.7.zip)
 to the OpenAI Portal. From the repository root, print its SHA-256 checksum with
 this command.
 
 ```sh
-shasum -a 256 releases/jpdd/jpdd-codex-0.1.6.zip
+shasum -a 256 releases/jpdd/jpdd-codex-0.1.7.zip
 ```
 
 For a hosted connection, use the exact redirect URI for the current Portal
@@ -43,7 +43,7 @@ to match. Run these commands from the repository root to package the four Portal
 files.
 
 ```sh
-draft_version=0.1.6
+draft_version=0.1.7
 draft_dir=$(mktemp -d)
 draft_zip="$draft_dir/jpdd-codex-$draft_version.zip"
 (

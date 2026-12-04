@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "jpdd-plugin": {
+    "jpdd": {
       "url": "https://jpdd.ai/mcp",
       "scopes": ["openid"],
       "oauth": {
