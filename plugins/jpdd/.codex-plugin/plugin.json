@@ -1,9 +1,9 @@
 {
   "name": "jpdd",
   "version": "1.0.0",
-  "description": "Find Japanese companies and check existing JPDD registry document orders.",
+  "description": "JPDDは、日本企業の情報を検索・調査するためのプラットフォームです。さまざまな情報源の情報を企業ごとに整理し、関連づけています。繰り返し検索する手間を省き、取引先や提携先、気になる企業について手軽に調べられます。",
   "author": {
-    "name": "弁護士法人マックスウィン法律事務所",
+    "name": "Maxwin Law Firm",
     "url": "https://jpdd.ai/about"
   },
   "homepage": "https://jpdd.ai/",
