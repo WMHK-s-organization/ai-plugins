@@ -24,12 +24,12 @@ account when prompted.
 
 ## Package the OpenAI Portal draft
 
-Upload the committed [jpdd-codex-0.1.5.zip](../../../releases/jpdd/jpdd-codex-0.1.5.zip)
+Upload the committed [jpdd-codex-1.0.0.zip](../../../releases/jpdd/jpdd-codex-1.0.0.zip)
 to the OpenAI Portal. From the repository root, print its SHA-256 checksum with
 this command.
 
 ```sh
-shasum -a 256 releases/jpdd/jpdd-codex-0.1.5.zip
+shasum -a 256 releases/jpdd/jpdd-codex-1.0.0.zip
 ```
 
 For a hosted connection, use the exact redirect URI for the current Portal
@@ -43,7 +43,7 @@ to match. Run these commands from the repository root to package the four Portal
 files.
 
 ```sh
-draft_version=0.1.5
+draft_version=1.0.0
 draft_dir=$(mktemp -d)
 draft_zip="$draft_dir/jpdd-codex-$draft_version.zip"
 (
