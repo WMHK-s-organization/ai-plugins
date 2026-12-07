@@ -39,10 +39,20 @@ conversation.
   matching orders and ask the user to choose one, then pass its exact number to
   `registry_order_status`.
 - Relay the returned order status and the PDF link's expiry when provided.
-  When `download_delivery` is `card`, direct the user to the JPDD card. If
+  When this `registry_order_status` result contains a separate
+  `<download_url>…</download_url>` text block, copy the tagged short URL into
+  a clickable Markdown link such as `[Download PDF](URL)`. If the block is
+  absent, use the same response's `structuredContent.download_url` if it is
+  a short URL. A short URL must match
+  `^https://jpdd\.ai/api/downloads/[A-Za-z0-9_-]{21}[AQgw]$` in full.
+  If the tagged URL and the structured URL are both present, they must match
+  exactly. If the tagged or purported short URL is invalid, or the values
+  disagree, request the status again for a fresh link.
+- With an older server, when `download_delivery` is `card`, direct the user
+  to the JPDD card. If
   opening the PDF fails, tell them to use the card's **Copy original link**
   button. The card has the original URL, so omit it from the chat reply.
-- When `registry_order_status` returns `download_url` in the text result,
+- When an older `registry_order_status` result returns a raw download URL,
   show the exact string on one line in a plain code block. Preserve every
   character, including percent escapes and the full query string. Do not
   decode, re-encode, shorten, wrap in a Markdown link, or add punctuation.
