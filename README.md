@@ -34,3 +34,34 @@ Their MCP servers run remotely. The ZIP files under `releases/` are for
 OpenAI Portal uploads.
 
 [OpenAI local plugin installation guide](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)
+
+## Host a JPDD review video on S3
+
+1. Use the `JPDD-Prod-Agent` SSO profile for AWS account `513002791235`.
+   Upload the MP4 to `s3://jpdd-prod-file-downloads-513002791235` in Tokyo
+   (`ap-northeast-1`). In the S3 upload settings, set these system-defined
+   metadata values so the browser can play the video inline:
+
+   ```http
+   Content-Type: video/mp4
+   Content-Disposition: inline
+   ```
+2. Use the object key below. Generate a fresh 32-character lowercase
+   hexadecimal ID for each upload, and replace `<version>` with the plugin
+   version being submitted, such as `1.0.0`.
+
+   ```text
+   videos/ai-plugin-review/jpdd/<random-id>-openai<version>.demo.mp4
+   ```
+
+3. Keep S3 Block Public Access enabled. Once CloudFront is configured for
+   `downloads.jpdd.ai`, grant its Origin Access Control (OAC) read access to
+   the exact video object, and use the same object key in the review URL.
+
+   ```text
+   https://downloads.jpdd.ai/videos/ai-plugin-review/jpdd/<random-id>-openai<version>.demo.mp4
+   ```
+
+4. Before submitting the URL in OpenAI Portal, verify that it plays in a
+   private browser window without signing in. Keep it accessible until the
+   review and any follow-up review are complete.
