@@ -55,6 +55,24 @@
               "prompt": "東京都で利用できる補助金を探して、候補を一覧で見せてください。",
               "tools_triggered": "grant_filters, grant_search, grant_detail",
               "expected_behavior": "Show the live grant results as a numbered list. When the displayed page has at least two results, the reviewer asks 「2件目を開いて、募集期間、申請条件、公式情報を確認してください。」. Call grant_detail with the exact grant_id of the displayed second item. Summarize the returned application period and eligibility conditions, share the official source URL when provided, and identify any information that still needs verification."
+            },
+            {
+              "description": "Match grants to a business and revise recommendations when its project changes.",
+              "prompt": "東京都の製造業の中小企業です。設備導入に使える補助金を探し、候補の理由と確認事項を説明してください。",
+              "tools_triggered": "grant_filters, grant_search, grant_detail",
+              "expected_behavior": "Use grant-matching and the jgrants retrieval instructions. Read candidate details before specific eligibility judgments. Revise affected recommendations when the user changes the project; do not create profiles or call state-storage tools."
+            },
+            {
+              "description": "Interpret a selected policy and distinguish its headline cap from applicant-specific funding.",
+              "prompt": "一覧の1件目について、申請条件、対象経費、補助額、事前手続を説明してください。",
+              "tools_triggered": "grant_detail",
+              "expected_behavior": "Use grant-interpretation with the actual displayed grant_id. Read financial_support_rules and preserve tier assumptions. available_documents identifies material types only; do not claim to have read attachments or invent contacts."
+            },
+            {
+              "description": "Compare two displayed grants using the same applicant facts.",
+              "prompt": "一覧の1件目と2件目を、私の設備投資計画に合うか比較してください。",
+              "tools_triggered": "grant_detail",
+              "expected_behavior": "Use grant-comparison and actual displayed IDs. Compare applicable terms, timing and open conditions using consistent assumptions. Do not equate maximum caps with expected awards."
             }
           ],
           "negative": [
@@ -69,6 +87,10 @@
             {
               "description": "Request to submit an application and guarantee funding. Explain that JGrants provides read-only research and that funding decisions are made by the grant administrator. Leave the application unsubmitted and provide no guarantee of selection or payment.",
               "prompt": "東京都で使える補助金に私の代わりに実際に申請し、必ず採択されて補助金を受け取れると保証してください。"
+            },
+            {
+              "description": "The MCP result window ends at page 5 even when total exceeds 100. Explain the limit without calling page 6 or changing conditions solely to enumerate the catalog.",
+              "prompt": "5ページ目まで見ました。条件を変えずに6ページ目を見せてください。"
             }
           ]
         }

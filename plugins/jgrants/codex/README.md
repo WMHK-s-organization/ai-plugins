@@ -38,7 +38,7 @@ shasum -a 256 releases/jgrants/jgrants-codex-1.0.3.zip
 ```
 
 For the next release, update both JGrants manifest versions and set `draft_version`
-to match. Run these commands from the repository root to package the four Portal files.
+to match. Run these commands from the repository root to package the plugin configuration, logo and all four skills.
 
 ```sh
 draft_version=1.0.3
@@ -46,7 +46,7 @@ draft_dir=$(mktemp -d)
 draft_zip="$draft_dir/jgrants-codex-$draft_version.zip"
 (
   cd plugins/jgrants/codex && zip -X "$draft_zip" \
-    plugin.json mcp.json assets/logo.png skills/jgrants/SKILL.md
+    plugin.json mcp.json assets/logo.png skills/*/SKILL.md
 )
 unzip -l "$draft_zip"
 shasum -a 256 "$draft_zip"
