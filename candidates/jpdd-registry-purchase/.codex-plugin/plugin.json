@@ -1,0 +1,7 @@
+{
+  "name": "jpdd-registry-purchase",
+  "version": "0.1.0",
+  "description": "Gated local test candidate for single-company JPDD registry PDFs.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
