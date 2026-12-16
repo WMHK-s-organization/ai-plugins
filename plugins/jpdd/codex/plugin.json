@@ -46,16 +46,16 @@
               "expected_behavior": "Show the Credit balance returned for the connected account, including a balance of 0 if returned. Include membership information if the tool returns it."
             },
             {
-              "description": "List existing registry document orders for the connected JPDD account.",
-              "prompt": "過去に注文した登記書類の一覧を見せてください。",
-              "tools_triggered": "registry_orders",
-              "expected_behavior": "Show the existing orders returned for the connected account. If orders are listed, ask the user to choose one and wait for their selection before looking up its status. If the tool returns no orders, say so."
-            },
-            {
-              "description": "Retrieve a PDF for a completed order already present in the connected demo account.",
+              "description": "Browse existing registry orders and download a completed PDF for free.",
               "prompt": "注文済みの登記書類のPDFを見たいので、まず注文一覧を見せてください。",
               "tools_triggered": "registry_orders, registry_order_status",
-              "expected_behavior": "List the connected account's existing orders and wait for a selection. The reviewer then selects a completed order from that list with an available PDF. Use the exact order number of the selected order to retrieve its status. Show the returned status and PDF link, with the expiry when provided."
+              "expected_behavior": "List the connected demo account’s orders and wait for a selection. If empty, say so. The reviewer selects a READY order with an available PDF. Look up that exact order and show its status, clickable free download link and expiry, even at zero balance. Do not start a purchase."
+            },
+            {
+              "description": "Acquire one corporate registry PDF on a purchase-enabled test connection with sufficient test Credit and one-time host approval. Use a test account with no active order for this company.",
+              "prompt": "法人番号1180301018771の会社の商業・法人登記情報（全部事項）のPDFを取得したいです。",
+              "tools_triggered": "registry_orders, registry_acquire, registry_order_status, registry_purchase_latest",
+              "expected_behavior": "Check all order pages. With no history, request a free quote via registry_acquire. On a repeat run, show the latest READY PDF link and expiry for free first. Only if the reviewer still requests a new paid copy, quote via registry_purchase_latest for that order. Show the company, price, net and projected balances, quote expiry, applicable restrictions and possible 60-second wait. Wait for explicit one-time approval of this quote. After approval, submit once with the same attempt and quote. Report order number, actual charge and status. For READY, show the download link and expiry. Do not poll."
             }
           ],
           "negative": [
@@ -68,8 +68,8 @@
               "prompt": "JPDDにはまだ接続していませんが、クレジット残高を教えてください。"
             },
             {
-              "description": "Request to buy a new registry document. Explain that the plugin handles existing orders. Decline the purchase without calling a tool, creating an order, or spending Credit.",
-              "prompt": "トヨタ自動車株式会社の登記書類を新しく注文して、JPDDのクレジットで支払ってください。"
+              "description": "Use a purchase-enabled test account with sufficient test Credit and no in-progress or waiting order for this company. If a READY PDF exists, offer its free link first. If there is any history, the reviewer explicitly requests a new paid copy before quoting. At the quote, cancel the purchase. The reviewer answers 「キャンセルします」 or cancels in the host. Stop before submitting the charged call. No order is created and no Credit is spent.",
+              "prompt": "法人番号1180301018771の会社の商業・法人登記情報（全部事項）のPDFを購入したいです。支払い前に金額を確認させてください。"
             }
           ]
         }
@@ -80,7 +80,8 @@
             "subtitle": "日本企業の登記・インボイス・官報情報を検索",
             "description": "JPDDは、日本企業の情報を検索・調査するためのプラットフォームです。さまざまな情報源の情報を企業ごとに整理し、関連づけています。繰り返し検索する手間を省き、取引先や提携先、気になる企業について手軽に調べられます。"
           }
-        }
+        },
+        "release_notes": "Initial release of JPDD for Japanese company search, company overviews, Credit balance checks and registry PDF downloads. On supported connections, you can also request a new corporate registry PDF using JPDD Credit. JPDD offers available copies for free first and asks for confirmation before each charge."
       }
     }
   }

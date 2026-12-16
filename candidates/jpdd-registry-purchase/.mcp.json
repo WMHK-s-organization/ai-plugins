@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "jpdd-registry-local": {
+      "url": "https://jpdd.ai/mcp",
+      "scopes": ["openid"],
+      "oauth": {
+        "clientId": "REPLACE_WITH_DEDICATED_LOCAL_TEST_CLIENT_ID",
+        "callbackUrl": "http://127.0.0.1:45672/callback/jpdd-registry-local",
+        "callbackPort": 45672
+      },
+      "enabled_tools": [
+        "company_search", "company_overview", "credit_balance",
+        "registry_orders", "registry_order_status",
+        "registry_acquire", "registry_purchase_latest"
+      ]
+    }
+  }
+}
