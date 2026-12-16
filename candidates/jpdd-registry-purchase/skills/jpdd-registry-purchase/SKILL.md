@@ -5,6 +5,13 @@ description: "Use the dedicated JPDD test or Claude candidate connection for a J
 
 # JPDD corporate registry PDF
 
+JPDD provides 商業・法人登記情報（全部事項）のPDF for reference. It lacks the
+registrar's certification text and official seal. If the user asks for a formal
+certificate (登記事項証明書, 履歴事項全部証明書 or equivalent), explain that JPDD
+cannot issue it. Ask whether the information PDF is acceptable and wait for
+explicit agreement before calling either purchase tool. This agreement never
+authorizes a charge.
+
 Use only the connected account and its existing Credit. One company and one
 commercial_corporate_registry_all PDF per request. No top-up, trial, membership,
 checkout, bulk purchase or real estate. Stop on authentication or access errors.
@@ -45,6 +52,8 @@ the newest disclosed READY previous_order_no. Keep tool and target unchanged.
   Neither step charges Credit. For HISTORY_REUSED or IN_FLIGHT use free status
   only. Recheck history if changed. Never infer permission from selection,
   asking for the latest copy, an earlier approval or a prior conversation.
+- On QUOTE_CHANGED, stop. Any subsequent purchase requires a new attempt,
+  a fresh quote and separate approval.
 - Only QUOTE_CREATED with can_submit true, zero prepaid_credit_shortfall and
   next_action.code CREATE_ORDER may proceed. Otherwise report the quoted price,
   net balance and shortfall or restriction and stop. Use this quote alone for price, funding allocation,

@@ -1,6 +1,6 @@
 ---
 name: jpdd
-description: "JPDDは、日本企業の情報を検索・調査するためのプラットフォームです。さまざまな情報源の情報を企業ごとに整理し、関連づけています。繰り返し検索する手間を省き、取引先や提携先、気になる企業について手軽に調べられます。登記書類のPDFを再ダウンロードでき、対応する接続では料金を確認して新しいPDFを取得できます。"
+description: "JPDDは、日本企業の情報を検索・調査するためのプラットフォームです。さまざまな情報源の情報を企業ごとに整理し、関連づけています。繰り返し検索する手間を省き、取引先や提携先、気になる企業について手軽に調べられます。商業・法人登記情報（全部事項）のPDFを再ダウンロードでき、対応する接続では料金を確認して新しいPDFを取得できます。"
 ---
 
 # JPDD
@@ -36,6 +36,13 @@ Use `credit_balance` for the connected account's Credit balance and any
 membership information it returns. Report zero if returned.
 
 ## Corporate registry PDFs
+
+JPDD provides 商業・法人登記情報（全部事項）のPDF for reference. It lacks the
+registrar's certification text and official seal. If the user asks for a formal
+certificate (登記事項証明書, 履歴事項全部証明書 or equivalent), explain that JPDD
+cannot issue it. Ask whether the information PDF is acceptable and wait for
+explicit agreement before calling either purchase tool. This agreement never
+authorizes a charge.
 
 Use only the connected account and its existing Credit. Limit each acquisition
 to one company and one `commercial_corporate_registry_all` PDF. No top-up,
@@ -76,6 +83,8 @@ the newest disclosed READY previous_order_no. Keep tool and target unchanged.
   Neither step charges Credit. For HISTORY_REUSED or IN_FLIGHT use free status
   only. Recheck history if changed. Never infer permission from selection,
   asking for the latest copy, an earlier approval or a prior conversation.
+- On QUOTE_CHANGED, stop. Any subsequent purchase requires a new attempt,
+  a fresh quote and separate approval.
 - Only QUOTE_CREATED with can_submit true, zero prepaid_credit_shortfall and
   next_action.code CREATE_ORDER may proceed. Otherwise report the quoted price,
   net balance and shortfall or restriction and stop. Use this quote alone for price, funding allocation,

@@ -53,7 +53,7 @@
             },
             {
               "description": "Acquire one corporate registry PDF on a purchase-enabled test connection with sufficient test Credit and one-time host approval. Use a test account with no active order for this company.",
-              "prompt": "法人番号1180301018771の会社の登記事項証明書（全部事項）をPDFで1通取得したいです。",
+              "prompt": "法人番号1180301018771の会社の商業・法人登記情報（全部事項）のPDFを取得したいです。",
               "tools_triggered": "registry_orders, registry_acquire, registry_order_status, registry_purchase_latest",
               "expected_behavior": "Check all order pages. With no history, request a free quote via registry_acquire. On a repeat run, show the latest READY PDF link and expiry for free first. Only if the reviewer still requests a new paid copy, quote via registry_purchase_latest for that order. Show the company, price, net and projected balances, quote expiry, applicable restrictions and possible 60-second wait. Wait for explicit one-time approval of this quote. After approval, submit once with the same attempt and quote. Report order number, actual charge and status. For READY, show the download link and expiry. Do not poll."
             }
@@ -69,7 +69,7 @@
             },
             {
               "description": "Use a purchase-enabled test account with sufficient test Credit and no in-progress or waiting order for this company. If a READY PDF exists, offer its free link first. If there is any history, the reviewer explicitly requests a new paid copy before quoting. At the quote, cancel the purchase. The reviewer answers 「キャンセルします」 or cancels in the host. Stop before submitting the charged call. No order is created and no Credit is spent.",
-              "prompt": "法人番号1180301018771の会社の登記事項証明書を1通購入したいです。支払い前に金額を確認させてください。"
+              "prompt": "法人番号1180301018771の会社の商業・法人登記情報（全部事項）のPDFを購入したいです。支払い前に金額を確認させてください。"
             }
           ]
         }
