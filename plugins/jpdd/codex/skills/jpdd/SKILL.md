@@ -43,8 +43,7 @@ trial, membership purchase, checkout, bulk purchase or real estate. Stop on
 authentication or access errors. Never switch accounts or connections.
 
 Only offer purchases when both `registry_acquire` and `registry_purchase_latest`
-are available on a verified dedicated OAuth registration with an exclusive
-callback and a trusted host enforcing the one-time approval below. A generic
+are available and the trusted host enforces the one-time approval below. A generic
 permission prompt is insufficient. If any prerequisite is absent or uncertain,
 limit registry requests to existing orders and free downloads.
 

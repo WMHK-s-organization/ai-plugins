@@ -2,7 +2,8 @@
 
 JPDD helps you find Japanese companies and view their company overviews. Connect
 a JPDD account to check the Credit balance, look up existing registry document
-orders, and open available PDFs. The draft workflow covers existing orders.
+orders, open available PDFs and request a new registry PDF. Show free copies
+first. Each charge requires explicit one-time approval of the quoted purchase.
 
 ## Install from the repository marketplace
 
@@ -36,7 +37,15 @@ For a hosted connection, use the exact redirect URI for the current Portal
 draft. Check that it is registered for the ZIP's OAuth client in Supabase and
 in the JPDD WebUI consent allowlist. The loopback URI is for local Codex
 testing. JPDD Backend validates MCP access tokens after OAuth completes. After
-connecting, use **Scan Tools** to verify the five public tools.
+connecting, use **Scan Tools** to verify these seven tools on the same JPDD
+OAuth client.
+
+- Company and account tools include `company_search`, `company_overview` and `credit_balance`.
+- Existing orders use `registry_orders` and `registry_order_status`.
+- New PDFs use `registry_acquire` and `registry_purchase_latest`.
+
+If either purchase tool is missing or the host cannot enforce one-time approval
+of each quoted charge, limit registry requests to existing orders and free downloads.
 
 For the next release, update both JPDD manifest versions and set `draft_version`
 to match. Run these commands from the repository root to package the four Portal

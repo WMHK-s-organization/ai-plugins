@@ -13,7 +13,9 @@
         "company_overview",
         "credit_balance",
         "registry_orders",
-        "registry_order_status"
+        "registry_order_status",
+        "registry_acquire",
+        "registry_purchase_latest"
       ]
     }
   }
