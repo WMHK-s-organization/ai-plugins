@@ -48,7 +48,7 @@ OAuth client.
 If either purchase tool is missing, limit registry requests to existing orders
 and free downloads.
 
-The archive filename uses `1.0.1`. Both JPDD manifests remain at `1.0.0`.
+Keep both JPDD manifest versions and `draft_version` in sync with the ZIP filename.
 Run these commands from the repository root to package the four Portal
 files.
 
