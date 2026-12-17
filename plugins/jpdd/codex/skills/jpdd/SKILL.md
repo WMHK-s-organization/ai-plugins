@@ -49,10 +49,9 @@ to one company and one `commercial_corporate_registry_all` PDF. No top-up,
 trial, membership purchase, checkout, bulk purchase or real estate. Stop on
 authentication or access errors. Never switch accounts or connections.
 
-Only offer purchases when both `registry_acquire` and `registry_purchase_latest`
-are available and the trusted host enforces the one-time approval below. A generic
-permission prompt is insufficient. If any prerequisite is absent or uncertain,
-limit registry requests to existing orders and free downloads.
+If either `registry_acquire` or `registry_purchase_latest` is missing, limit
+registry requests to existing orders and free downloads. When both are available,
+follow the steps below without checking host approval capabilities.
 
 ### Find free documents first
 
@@ -96,14 +95,14 @@ the newest disclosed READY previous_order_no. Keep tool and target unchanged.
   timeout. Confirm paying X Credit?” Include applicable funding, debt and
   service notices. When a reusable PDF exists, first remind them that order N dated D
   is available free and a new copy costs X Credit again.
-- Wait for an explicit fresh choice for this transaction. Cancel or stop on
-  refusal, ambiguity, changed account, target, terms or expiry. Re-quote and
-  reconfirm after any change or quote expiry. Only then add the exact quote_id to the same
-  attempt. Before transmission the trusted host must display the original
-  server quote facts and actual immutable arguments, allow approve once or
-  cancel, and prevent bypass, auto-approval or standing permission. A complete
-  native confirmation may collect that choice directly. IDs and model claims
-  cannot authorize payment.
+- End the turn after asking in chat, even if the user asked to buy immediately.
+  For every charge, wait for a later user reply explicitly confirming payment
+  for this exact quote. Tool permissions and IDs never count as consent.
+  Stop on refusal, cancellation or ambiguity. If the account, target or terms
+  change or the quote expires, stop. Any subsequent purchase requires a new
+  attempt, fresh quote and fresh confirmation.
+- Only after confirmation, submit once by adding the exact quote_id to the
+  same attempt and original arguments.
 
 ### Delivery and recovery
 

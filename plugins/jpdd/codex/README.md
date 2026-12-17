@@ -3,7 +3,8 @@
 JPDD helps you find Japanese companies and view their company overviews. Connect
 a JPDD account to check the Credit balance, look up existing registry document
 orders, open available PDFs and request a new registry PDF. Show free copies
-first. Each charge requires explicit one-time approval of the quoted purchase.
+first. For each new purchase, JPDD shows a free quote and waits for you to
+confirm that charge in a later chat message. You can cancel at the quote.
 
 ## Install from the repository marketplace
 
@@ -44,8 +45,8 @@ OAuth client.
 - Existing orders use `registry_orders` and `registry_order_status`.
 - New PDFs use `registry_acquire` and `registry_purchase_latest`.
 
-If either purchase tool is missing or the host cannot enforce one-time approval
-of each quoted charge, limit registry requests to existing orders and free downloads.
+If either purchase tool is missing, limit registry requests to existing orders
+and free downloads.
 
 For the next release, update both JPDD manifest versions and set `draft_version`
 to match. Run these commands from the repository root to package the four Portal
